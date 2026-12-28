@@ -1,0 +1,6 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="QA Portfolio UI Suite" parallel="methods" thread-count="2">
+  <test name="Login and session checks">
+    <classes><class name="portfolio.tests.LoginTest"/></classes>
+  </test>
+</suite>
