@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Portfolio Demo</title>
+<style>body{font:16px system-ui;background:#eef4f8;max-width:500px;margin:70px auto}main{background:white;padding:30px;border-radius:12px;box-shadow:0 8px 30px #cbd5e1}label,input,button{display:block;margin:10px 0}input{box-sizing:border-box;width:100%;padding:10px}button{background:#155e75;color:white;border:0;padding:10px 20px;border-radius:6px}#error{color:#b91c1c}</style>
+</head>
+<body><main>
+<h1>Demo login</h1>
+<form id="login" novalidate>
+<label for="username">Username</label><input id="username" autocomplete="off">
+<label for="password">Password</label><input id="password" type="password" autocomplete="off">
+<button id="submit" type="submit">Sign in</button>
+<p id="error" role="alert" hidden></p>
+</form>
+<section id="dashboard" hidden><h2>Welcome to the dashboard</h2><button id="logout">Sign out</button></section>
+</main>
+<script>
+const form = document.querySelector("#login"), dashboard = document.querySelector("#dashboard"), error = document.querySelector("#error");
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const user = document.querySelector("#username").value.trim(), pass = document.querySelector("#password").value;
+  const message = !user || !pass ? "Username and password are required" : user !== "demo-user" || pass !== "demo-pass" ? "Invalid credentials" : "";
+  error.hidden = !message; error.textContent = message;
+  if (!message) { form.hidden = true; dashboard.hidden = false; }
+});
+document.querySelector("#logout").addEventListener("click", () => {
+  dashboard.hidden = true; form.hidden = false; form.reset(); error.hidden = true;
+});
+</script></body></html>
